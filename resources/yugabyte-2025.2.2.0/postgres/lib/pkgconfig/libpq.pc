@@ -1,0 +1,14 @@
+prefix=/Volumes/share/jenkins/workspace/github-yugabyte-db-mac14-master-clang-release-arm64/yugabyte-db/build/release-clang-dynamic-arm64-ninja/postgres
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: libpq
+Description: PostgreSQL libpq library
+Url: https://www.postgresql.org/
+Version: 15.12
+Requires: 
+Requires.private: libssl libcrypto
+Cflags: -I${includedir}
+Libs: -L${libdir} -lpq
+Libs.private: -L/opt/yb-build/thirdparty/yugabyte-db-thirdparty-v20251003224425-c197d66a1e-macos-arm64/installed/common/lib -L/opt/yb-build/thirdparty/yugabyte-db-thirdparty-v20251003224425-c197d66a1e-macos-arm64/installed/uninstrumented/lib -lpgcommon -lpgport -lintl -lgssapi_krb5 -lm -lldap_r

@@ -1,0 +1,9 @@
+Name: libyb_pgbackend
+Description: PostgreSQL libyb_pgbackend library
+Url: http://www.postgresql.org/
+Version: 15.12
+Requires: 
+Requires.private: 
+Cflags: -I/Volumes/share/jenkins/workspace/github-yugabyte-db-mac14-master-clang-release-arm64/yugabyte-db/build/release-clang-dynamic-arm64-ninja/postgres/include
+Libs: -L/Volumes/share/jenkins/workspace/github-yugabyte-db-mac14-master-clang-release-arm64/yugabyte-db/build/release-clang-dynamic-arm64-ninja/postgres/lib -lyb_pgbackend
+Libs.private: -L/Volumes/share/jenkins/workspace/github-yugabyte-db-mac14-master-clang-release-arm64/yugabyte-db/build/release-clang-dynamic-arm64-ninja/lib -L/opt/yb-build/thirdparty/yugabyte-db-thirdparty-v20251003224425-c197d66a1e-macos-arm64/installed/common/lib -L/opt/yb-build/thirdparty/yugabyte-db-thirdparty-v20251003224425-c197d66a1e-macos-arm64/installed/uninstrumented/lib -lintl -llz4 -lssl -lcrypto -lgssapi_krb5 -lz -lm -lldap -licui18n -licuuc -licudata -lyb_util -lyb_pggate -lyb_pggate_util
