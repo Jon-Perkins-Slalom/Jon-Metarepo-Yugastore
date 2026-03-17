@@ -11,5 +11,5 @@ public interface ProductCatalogServiceRest {
 
   List<ProductMetadata> getProducts(int limit, int offset);
 
-  List<ProductRanking> getProductsByCategory(String category, int limit, int offset);
+  List<ProductRanking> getProductsByCategory(String category, int limit, int offset, Double minPrice, Double maxPrice);
 }

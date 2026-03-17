@@ -57,8 +57,10 @@ public class ProductCatalogController {
   public @ResponseBody ResponseEntity<List<ProductRanking>> getProductsByCategory(
       @PathVariable("category") String category,
       @RequestParam(name = "limit", defaultValue = "20") int limit,
-      @RequestParam(name = "offset", defaultValue = "0") int offset) {
-    List<ProductRanking> products = productCatalogServiceRest.getProductsByCategory(category, limit, offset);
+      @RequestParam(name = "offset", defaultValue = "0") int offset,
+      @RequestParam(name = "minPrice", required = false) Double minPrice,
+      @RequestParam(name = "maxPrice", required = false) Double maxPrice) {
+    List<ProductRanking> products = productCatalogServiceRest.getProductsByCategory(category, limit, offset, minPrice, maxPrice);
     return new ResponseEntity<List<ProductRanking>>(products, HttpStatus.OK);
   }
 

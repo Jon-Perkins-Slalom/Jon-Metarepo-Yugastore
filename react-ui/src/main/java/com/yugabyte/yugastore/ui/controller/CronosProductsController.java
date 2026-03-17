@@ -25,8 +25,10 @@ public class CronosProductsController {
 	}
 
 	@GetMapping("/products/category/{category}")
-	public String getProductDetails(@PathVariable("category") String category, @RequestParam("limit") int limit, @RequestParam("offset") int offset) {
-		return dashboardRestConsumer.getProductsByCategory(category, limit, offset);
+	public String getProductDetails(@PathVariable("category") String category, @RequestParam("limit") int limit, @RequestParam("offset") int offset,
+			@RequestParam(value = "minPrice", required = false) Double minPrice,
+			@RequestParam(value = "maxPrice", required = false) Double maxPrice) {
+		return dashboardRestConsumer.getProductsByCategory(category, limit, offset, minPrice, maxPrice);
 	}
 
   @RequestMapping(method = RequestMethod.GET, value = "/products/details")

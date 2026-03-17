@@ -42,7 +42,12 @@ public class ProductCatalogController {
   @RequestMapping(method = RequestMethod.GET, value = "/products/category/{category}", produces = "application/json")
   public List<ProductRanking> getProductsByCategory(@PathVariable String category,
                                                     @RequestParam(name = "limit", defaultValue = "20") int limit,
-                                                    @RequestParam(name = "offset", defaultValue = "0") int offset) {
+                                                    @RequestParam(name = "offset", defaultValue = "0") int offset,
+                                                    @RequestParam(name = "minPrice", required = false) Double minPrice,
+                                                    @RequestParam(name = "maxPrice", required = false) Double maxPrice) {
+    if (minPrice != null || maxPrice != null) {
+      return productRankingService.getProductsByCategory(category, limit, offset, minPrice, maxPrice);
+    }
     return productRankingService.getProductsByCategory(category, limit, offset);
   }
 }

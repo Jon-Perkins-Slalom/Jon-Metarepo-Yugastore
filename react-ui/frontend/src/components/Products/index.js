@@ -5,11 +5,12 @@ import _ from 'lodash';
 import { Link } from 'react-router-dom';
 import { Row, Col } from 'react-bootstrap';
 import { Button } from '../../components/common';
+import PriceRangeSlider from '../PriceRangeSlider';
 //Internals
 import './index.css';
 
 class Products extends Component {
-  state = {current_query: "", category: undefined, products: [], isUpdating: true}
+  state = {current_query: "", category: undefined, products: [], isUpdating: true, minPrice: null, maxPrice: null, sliderValue: [0, 500]}
 
   componentDidMount() {
     const category = this.props.category || this.props.match.params.category;
@@ -18,11 +19,12 @@ class Products extends Component {
 
   componentWillReceiveProps(nextProps) {
     const category = nextProps.category || nextProps.match.params.category;
-    if (this.state.category !== this.linkEncode(category) && this.state.category !== undefined) this.setState({ category: this.linkEncode(category), products: [] }, this.fetchProducts(this.linkEncode(category)));
+    if (this.state.category !== this.linkEncode(category) && this.state.category !== undefined) this.setState({ category: this.linkEncode(category), products: [], minPrice: null, maxPrice: null, sliderValue: [0, 500] }, this.fetchProducts(this.linkEncode(category)));
   }
 
   shouldComponentUpdate(nextProps, nextState) {
-    return !_.isEqual(this.state.products, nextState.products);
+    return !_.isEqual(this.state.products, nextState.products) ||
+           !_.isEqual(this.state.sliderValue, nextState.sliderValue);
   }
 
   linkEncode = (name) => {
@@ -37,6 +39,7 @@ class Products extends Component {
     let url, query = '';
     const limit = this.props.limit || 12 || nextLimit;
     const offset = this.props.offset || nextOffset || 0;
+    const { minPrice, maxPrice } = this.state;
     if (nextCategory) {
       url = '/products/category/' + nextCategory + '?';
     }
@@ -45,12 +48,24 @@ class Products extends Component {
     }
     query += "limit=" + limit + '&';
     query += "offset=" + offset;
+    if (minPrice !== null) query += '&minPrice=' + minPrice;
+    if (maxPrice !== null) query += '&maxPrice=' + maxPrice;
     this.setState({ current_query: url+query })
     if (this.state.current_query !== url+query) {
       fetch(url+query)
         .then(res => res.json())
         .then(products => this.setState({ products, limit, offset, isUpdating: false }));
     }
+  }
+
+  handleSliderChange = (value) => {
+    this.setState({ sliderValue: value });
+  }
+
+  handleSliderAfterChange = (value) => {
+    this.setState({ minPrice: value[0], maxPrice: value[1] }, () => {
+      this.fetchProducts(this.state.category, this.state.limit, 0);
+    });
   }
 
   setSortName(query) {
@@ -78,6 +93,16 @@ class Products extends Component {
         <div className="products-title">
           <h1 className="highlights-title">{this.props.name || this.linkDecode(category) || "Our bestsellers"}</h1>
         </div>
+
+          {category &&
+            <PriceRangeSlider
+              min={0}
+              max={500}
+              value={this.state.sliderValue}
+              onChange={this.handleSliderChange}
+              onAfterChange={this.handleSliderAfterChange}
+            />
+          }
 
           <Row className="items">
             {Boolean(this.state.products.length) && this.state.products.sort((a, b)=>{

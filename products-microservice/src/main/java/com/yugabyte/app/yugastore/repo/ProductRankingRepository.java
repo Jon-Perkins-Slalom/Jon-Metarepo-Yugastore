@@ -18,4 +18,7 @@ public interface ProductRankingRepository extends CassandraRepository<ProductRan
 	@RestResource(path = "category", rel = "category")
 	public List<ProductRanking> getProductsByCategory(@Param("name") String category, @Param("limit") int limit, @Param("offset") int offset);
 
+	@Query("SELECT * FROM cronos.product_rankings where category =?0 limit 5000")
+	public List<ProductRanking> getAllProductsByCategory(@Param("name") String category);
+
 }

@@ -36,7 +36,7 @@ public class ProductCatalogServiceRestImpl implements ProductCatalogServiceRest 
   }
 
   @Override
-  public List<ProductRanking> getProductsByCategory(String category, int limit, int offset) {
-    return productCatalogRestClient.getProductsByCategory(category, limit, offset);
+  public List<ProductRanking> getProductsByCategory(String category, int limit, int offset, Double minPrice, Double maxPrice) {
+    return productCatalogRestClient.getProductsByCategory(category, limit, offset, minPrice, maxPrice);
   }
 }

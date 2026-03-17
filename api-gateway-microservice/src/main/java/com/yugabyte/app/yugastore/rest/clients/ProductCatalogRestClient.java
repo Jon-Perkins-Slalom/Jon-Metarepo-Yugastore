@@ -23,5 +23,7 @@ public interface ProductCatalogRestClient {
   @RequestMapping("/products-microservice/products/category/{category}")
   List<ProductRanking> getProductsByCategory(@PathVariable("category") String category,
     @RequestParam("limit") int limit,
-    @RequestParam("offset") int offset);
+    @RequestParam("offset") int offset,
+    @RequestParam(value = "minPrice", required = false) Double minPrice,
+    @RequestParam(value = "maxPrice", required = false) Double maxPrice);
 }

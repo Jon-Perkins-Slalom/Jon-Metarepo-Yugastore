@@ -41,9 +41,11 @@ public class DashboardRestConsumer {
 		return productListJsonArray.toString();
 	}
 
-	public String getProductsByCategory(String name, int limit, int offset) {
+	public String getProductsByCategory(String name, int limit, int offset, Double minPrice, Double maxPrice) {
 		String encodedName = name.replace(" ","%20").replace("&","%26").replace(",","%2C");
 		String restURL = restUrlBase + "products/category/" + encodedName+ "?limit=" + limit + "&offset=" + offset;
+		if (minPrice != null) restURL += "&minPrice=" + minPrice;
+		if (maxPrice != null) restURL += "&maxPrice=" + maxPrice;
 		System.out.println(restURL);
 		ResponseEntity<String> rateResponse =
 		        restTemplate.exchange(restURL,

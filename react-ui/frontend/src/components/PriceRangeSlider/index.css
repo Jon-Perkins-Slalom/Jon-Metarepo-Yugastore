@@ -1,0 +1,15 @@
+.price-range-slider {
+  padding: 10px 16px 20px;
+}
+
+.price-range-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.price-label {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
